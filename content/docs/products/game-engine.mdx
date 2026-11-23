@@ -50,7 +50,7 @@ File templates are created only when the target file does not already exist. Str
 
 Runtime images are part of the platform contract: they must provide `/bin/sh` for lifecycle and configuration setup, plus `tar` and the standard file utilities used by backup and restore helpers. The platform runner owns the process input channel, so the configured stop command is sent to the game process during graceful termination.
 
-Saving validates the complete version and makes it tenant-visible immediately. Existing services remain pinned to their stored runtime contract until an explicit version upgrade or reinstall. Legacy generic catalog tables and JSON templates are deleted rather than migrated.
+Saving validates the complete version and makes it tenant-visible immediately. Existing services remain pinned to their stored runtime contract until an explicit version upgrade or reinstall.
 
 ## Incomplete pages
 
