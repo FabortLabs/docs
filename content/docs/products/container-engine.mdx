@@ -4,20 +4,25 @@ description: Build, deploy, version, expose, and observe container services.
 icon: Container
 ---
 
-Container Engine runs a containerized application as a versioned service inside a project.
+Container Engine runs a containerized application as a versioned service. A
+container is an [app](/docs/products/apps): create it with **Create app**, and
+operate it from its app pages.
 
-## Create a service
+## Sources
 
-Open **Container Engine**, select **New Container Service**, and choose a source:
+The wizard's Software step offers these sources for a container:
 
-- **Git Provider** connects a personal GitHub, GitLab, or Bitbucket Cloud account and selects one of its repositories. Providers that have not been configured by the platform remain visible but disabled.
-- **Git Repository** verifies the repository before creation, fetches its branches, selects its default branch, and detects common runtime, Dockerfile, command, and exposed-port settings. Public repositories need no credential. For private repositories, select or create an encrypted Git HTTPS/SSH project credential and verify again.
-- **Upload files** builds code you upload instead of a repository: drop a `.zip`, `.tar.gz`, `.tgz` or `.tar` archive, or pick a folder, which the browser packs into a `.tar.gz` without `.git` and `node_modules`. Archives can be up to 256 MiB. An archive holding a single folder builds from inside it. Without a Dockerfile, the selected runtime with the build and run commands builds and starts the code. To deploy new code later, use **Upload new code** on the service Overview; it builds the next revision.
-- **Existing Image** deploys a public OCI image directly or uses an OCI registry credential store for a private registry.
+- **Version control, connected provider** connects a personal GitHub, GitLab or Bitbucket Cloud account and selects one of its repositories. Providers the platform has not configured are shown but disabled.
+- **Version control, Git URL** builds any Git repository. Public repositories need no credential; for a private one, choose a stored Git HTTPS or SSH credential. Type the branch (`main` by default) and the folder to build from.
+- **Version control, upload** builds an uploaded `.zip`, `.tar.gz`, `.tgz` or `.tar` archive, up to the size the platform allows (256 MiB). An archive holding a single folder builds from inside it. To deploy new code later, use **Upload new code** on the app's Overview; it builds the next revision.
+- **Template** starts from a ready-made app.
+- **Container image** deploys a public OCI image, or a private one with a stored registry credential.
+
+For code, choose the runtime and version that builds and runs it. Under **Build settings** you can set the Dockerfile path, build command, run command and a command to run before each start; the placeholders show what Fabort detected.
+
+Fabort checks the source before Create: that the repository and branch, upload or image can be read, which architectures it runs on, and which ports it exposes. Changing the source or its credential checks it again.
 
 Source deployments run as isolated BuildKit jobs. Fabort records the resolved build operation, pushes an immutable image, and creates the workload only after the build succeeds. Failed builds do not change active traffic and can be retried manually.
-
-Configure the service name, region and availability zone, exposed ports and protocols, minimum and maximum replicas, CPU target, and a machine (a platform preset, a project machine template, or a custom CPU and memory size). Optional settings include persistent disks, entrypoint, typed environment variables, secret-backed environment variables, health checks, Docker context, Dockerfile path, build command, and run command.
 
 Repository verification rejects embedded credentials, inaccessible branches, unverified SSH hosts, and repository hosts that resolve to local, private, link-local, or metadata networks. Changing the repository or credential invalidates the previous verification. Creation verifies the selected branch again before a build starts.
 
@@ -31,29 +36,27 @@ Git provider connections use a shared callback in `GIT_OAUTH_CALLBACK_URL` and t
 
 Uploaded sources also need `RUSTFS_PUBLIC_ENDPOINT`, the RustFS address build pods download archives from through a one-hour signed URL. Archives are staged under `container-sources/` (an unused upload expires after 7 days), moved under `container-bundles/` when the service is created, and deleted with the service. The current and previous archive are kept so a rebuild works.
 
-For preset machines, persistent disks are mounted under `/mnt/disks/<disk-name>`. A machine template supplies its own disk configuration.
+Services replace their single active deployment immediately and retain up to 100 revision snapshots, including the active revision. Older revisions do not run. Warm versions, deferred promotion, traffic splitting, and automatic rollback are unavailable; the wizard disables unsupported release choices. Volumes use ReadWriteOnce storage, so a container with volumes runs at most one replica; this is checked on create, update, scale and start. A stopped service may have zero desired replicas.
 
-Services replace their single active deployment immediately and retain up to 100 revision snapshots, including the active revision. Older revisions do not run. Warm versions, deferred promotion, traffic splitting, and automatic rollback are unavailable; the wizard disables unsupported release choices. Persistent disks use ReadWriteOnce storage. Both APIs enforce at most one replica on create, update, scale, and start; a stopped service may have zero desired replicas.
+The wizard shows what your plan has left beside each size control and in its summary. Reservations include every app in every project and use each running app's maximum replica count; stopped apps reserve no CPU or memory. Fabort checks quotas again when a change is submitted.
 
-The Studio Machine step shows current organization and project reservations, remaining CPU and memory, and the proposed service reservation. Reservations include containers, games, and databases in every project and use each running workload's maximum replica count. Stopped workloads reserve no CPU or memory. The backend checks quotas again when a change is submitted.
-
-New disks default to 1 GiB and are checked against the current plan. Existing volumes above a lowered plan limit remain editable without expansion; new disks and increases still require quota. The same growth-only checks apply to workload replica, volume-count, and environment-count limits.
+New volumes default to 1 GiB and are checked against the current plan. Existing volumes above a lowered plan limit remain editable without expansion; new disks and increases still require quota. The same growth-only checks apply to workload replica, volume-count, and environment-count limits.
 
 ## Operate a service
 
-The **Overview** shows service status, ready and desired replicas, the active version, endpoint, current configuration, and recent deployments. Start, stop, kill, and restart require operate permission and act on the active version. A request for an older revision is rejected so a stale page cannot stop a newer rollout.
+The app's **Overview** shows service status, ready and desired replicas, the active version, endpoint, current configuration, and recent deployments. Start, stop, kill, and restart require operate permission and act on the active version. A request for an older revision is rejected so a stale page cannot stop a newer rollout.
 
-The remaining service pages provide:
+The other app pages provide:
 
 - **Scaling** — configure the autoscaler and see why it chose the current replica count (see [Autoscaling](#autoscaling)).
 - **Network** — create, edit, and remove HTTP, HTTPS, TLS, TCP, and UDP endpoints with internal or public exposure. The endpoint name is the default hostname label, and the complete hostname and availability state appear below the name while you type.
 - **Files** — choose a running pod, browse directories, read and write files, create directories, delete paths, download a file or a folder as `.tar.gz`, and upload files up to 512 MiB.
 - **Logs** — stream container logs, inspect pod issues and Kubernetes events, and copy visible log lines. **History** reads stored lines within the plan's log retention.
-- **Shell** — an interactive terminal in a running pod (`bash` when the image has it, otherwise `sh`). It needs the container **shell** permission, which is separate from execute because a shell can read the service's environment and secrets. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
+- **Shell** — an interactive terminal in a running pod (`bash` when the image has it, otherwise `sh`). It needs the `app:shell` permission, which is separate from execute because a shell can read the service's environment and secrets. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
 - **Console** — attach to the container's own process, for programs that read from the keyboard. Turn on **Interactive** in Settings first; this gives the container a TTY and open input and restarts its instances. It needs execute permission.
-- **Runs** — run a command once, such as a database migration, in a new instance with the service's image, environment, secrets, machine size and network access, but without its storage volumes. One run at a time, a time limit from 1 minute to 6 hours (15 minutes by default), and status, exit code and output for each run; finished runs are kept for 7 days. A run counts against the plan as one more instance while it lasts. Running and cancelling need operate permission and are audited with the command; the list and output need read.
+- **Runs** — run a command once, such as a database migration, in a new instance with the service's image, environment, secrets, size and network access, but without its storage volumes. One run at a time, a time limit from 1 minute to 6 hours (15 minutes by default), and status, exit code and output for each run; finished runs are kept for 7 days. A run counts against the plan as one more instance while it lasts. Running and cancelling need operate permission and are audited with the command; the list and output need read.
 - **Metrics** — view live CPU, memory, network, disk, IOPS, replica, pod, and event data. The **Replicas** section charts CPU or memory per replica, stacked to show how the total splits or as lines against the autoscaler's per-replica target, with replica chips to compare, the replica count over the window, and each replica's latest usage. History includes replicas that have since scaled away.
-- **Audit** — review events scoped to this service.
+- **Activity** — review events scoped to this app.
 - **Settings** — update the display name, image, environment, [health checks](#health-checks), interactive console, and shutdown grace period. Image or runtime configuration changes create a new revision and deployment-history entry. The first successful source build fills the initial revision; later rebuilds create new revisions. An apply failure remains visible in that history; retrying the same change reuses the pending revision.
 
 ## Health checks
@@ -84,7 +87,7 @@ Simple HTTP, HTTPS, TCP and gRPC checks are run by Kubernetes. Checks that match
 
 Fabort runs its own autoscaler, fed by the same telemetry as the Metrics page, and re-evaluates every running service every 15 seconds. It keeps the service between the minimum and maximum replicas and sizes it so the busiest signal sits at its target:
 
-- **CPU** and optional **memory** utilization, measured against the machine size.
+- **CPU** and optional **memory** utilization, measured against the app's size.
 - Optional **network in** and **network out** per replica, in KiB/s.
 
 The calculation follows the Kubernetes HPA. Each signal proposes `ceil(current × usage / target)` replicas and the highest proposal wins. A **tolerance** (10% by default) ignores small swings. Replicas still within their **warm-up time** are left out of averages, and replicas that have not reported count as idle when scaling out and as at-target when scaling in. Without any reading, the autoscaler never removes replicas.

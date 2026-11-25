@@ -1,0 +1,136 @@
+---
+title: Apps
+description: Create and operate everything a project runs, from one list and one create flow.
+icon: LayoutGrid
+---
+
+Everything a project runs is an **app**: a container, a game server, or a
+database. Each app runs on an **engine**, and the engine decides what the app
+can do and which pages it has. Open **Apps** in a project to see them all, or
+use the project's Overview, which shows the same apps and their topology.
+
+## Create an app
+
+Select **Create app** on the Apps list, the project Overview, or from command
+search ("Create an app"). Creating an app needs the `app:create` permission.
+The wizard has five steps.
+
+### 1. Software
+
+Choose what to run:
+
+| Source          | What it runs                                                                                                                                                                                   |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Software        | A catalog game server or database at a chosen version. Choosing a language moves to Version control with it as the runtime.                                                                    |
+| Version control | Your code from a connected GitHub, GitLab or Bitbucket account, or any Git URL with a stored Git credential, or an uploaded archive. Fabort builds it with the runtime and version you choose. |
+| Template        | A ready-made app. Its inputs are asked for here; secret inputs come from your project's secrets.                                                                                               |
+| Container image | A public image, or a private one pulled with a stored registry credential. **Check** confirms the image exists and shows its architectures and exposed ports.                                  |
+
+Edge functions and workstations are listed as coming later and cannot be
+chosen yet.
+
+Fabort checks the source before you can continue: that the repository, image
+or upload can be read, which architectures it runs on, and which ports it
+exposes. Those ports become the app's starting endpoints.
+
+### 2. Provider
+
+Choose who hosts the hardware. Only providers that can run the chosen source
+are listed; when there is just one, it is chosen for you.
+
+### 3. Region
+
+Regions are grouped by continent. A region shows why it cannot be chosen for
+the size picked so far:
+
+- **No capacity**: no cluster in it has room for this size right now.
+- **Not available for this software**: the region does not run this engine
+  or the software's architecture.
+- **Available on _plan_** or **Not on your plan**: your plan does not include
+  the region.
+
+Under **Advanced placement** you can pick a zone. **Automatic** lets Fabort
+choose the zone with the most room.
+
+### 4. Configure
+
+- **Name**: lowercase letters, digits and hyphens, at most 48 characters,
+  unique in the project. The wizard suggests one from the source and checks it
+  as you type.
+- **Size**: CPU in millicores (1000 is one vCPU) and memory in MiB. The range
+  is the platform's (100 to 32,000 millicores in steps of 50, 128 to 131,072
+  MiB in steps of 64), narrowed by the software's limits and what your plan has
+  left. Under each control the wizard says which of those sets the limit.
+- **Storage**: volumes in whole GiB, from 1 GiB to 1 TiB each, at most 8, and
+  within your plan's disk. Catalog software brings its own volumes; their
+  names and mount paths are fixed. A container can add volumes. A database has
+  exactly one data volume.
+- **Network**: the ports the app listens on, and how each is reached: a public
+  web address (HTTP), a public port (TCP or UDP), or private. A game server's
+  ports come from its catalog version and are fixed; you can choose their
+  address names and public ports. Containers and databases can add, change
+  and remove endpoints, up to 16. Leave address names and public ports empty
+  to let Fabort assign them.
+- **Scaling** (containers only): the minimum and maximum instances, up to
+  100 and your plan's limit, and the CPU target. An app with volumes runs one
+  instance.
+- **Settings**: the software's settings. Secret settings are read from your
+  project's secrets and never typed into the wizard. Databases take no
+  settings; their credentials are generated.
+
+### 5. Review
+
+The review shows exactly what will be created, with an **Edit** link back to
+each step, and lists anything still missing. **Create app** stays disabled
+until every answer the wizard depends on has loaded for your current choices:
+the catalog, the source check, providers, regions, your plan and the name
+check. If any of them failed to load, the wizard says so instead of guessing.
+
+Backups and idle sleep are turned on after the app is created, from its pages.
+
+When Fabort refuses a create, the wizard opens the step that fixes it, with the
+reason beside the control: a taken name opens Configure, a full region opens
+Region. A refusal no step can fix, such as provisioning being paused, stays on
+the review.
+
+### Drafts
+
+Your choices are kept in this browser tab while you work, separately for each
+organization and project. Opening the wizard again restores them ("Picked up
+where you left off"); **Start over** clears them. Secret values are never
+stored in a draft. Changing the source resets only what came from the
+previous source (its volumes, endpoints and settings), and the summary beside
+the steps says which.
+
+**Esc** closes the wizard, asking first if there is something to lose;
+**Enter** moves to the next step.
+
+## Operate an app
+
+An app's pages depend on its engine. Opening a page the engine does not have,
+for example by typing its address, shows "Not found".
+
+| Page     | Containers | Game servers | Databases | What it shows                                            |
+| -------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
+| Overview | ✓          | ✓            | ✓         | Status, address, configuration, and runtime actions      |
+| Console  | ✓          | ✓            |           | The app's own process; containers turn it on in Settings |
+| Shell    | ✓          | ✓            | ✓         | A terminal in a running instance                         |
+| Files    | ✓          | ✓            | ✓         | Browse, edit, upload and download files                  |
+| Logs     | ✓          | ✓            | ✓         | Live and stored log lines                                |
+| Metrics  | ✓          | ✓            | ✓         | CPU, memory, network and disk                            |
+| Storage  | ✓          | ✓            | ✓         | Volumes, snapshots, backups and restores                 |
+| Network  | ✓          | ✓            | ✓         | Endpoints and their addresses                            |
+| Scaling  | ✓          |              |           | The autoscaler's settings and decisions                  |
+| Runs     | ✓          |              |           | One-off commands in a new instance                       |
+| Releases |            | ✓            |           | Upgrade to another catalog version                       |
+| Settings | ✓          | ✓            | ✓         | Name, engine settings, idle sleep, deletion              |
+| Activity | ✓          | ✓            | ✓         | Audit events for this app                                |
+
+Each page also needs its permission: reading, operating, the shell, executing
+in the console, scaling and deleting are separate `app:*` permissions (see
+[Teams and access](/docs/platform/teams-and-access)).
+
+The engine pages describe what is specific to each engine:
+[Container Engine](/docs/products/container-engine),
+[Game Engine](/docs/products/game-engine) and
+[Databases](/docs/products/databases).

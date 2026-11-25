@@ -2,11 +2,11 @@
   "title": "Products",
   "pages": [
     "index",
+    "apps",
     "container-engine",
-    "databases",
     "game-engine",
+    "databases",
     "idle-sleep",
-    "secrets",
-    "machine-templates"
+    "secrets"
   ]
 }

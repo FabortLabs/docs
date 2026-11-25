@@ -6,12 +6,16 @@ icon: Boxes
 
 Fabort exposes the following project-scoped products in the frontend:
 
-| Product           | Use it for                                                                                                   |
-| ----------------- | ------------------------------------------------------------------------------------------------------------ |
-| Container Engine  | Build or deploy containerized applications and operate their versions, networking, files, logs, and scaling  |
-| Databases         | Provision PostgreSQL, MySQL, Redis, Valkey, or MongoDB with persistent storage and managed credentials       |
-| Game Engine       | Run game-server presets with console, files, networking, metrics, and world storage                          |
-| Secrets           | Store versioned sensitive values and attach them to workloads without entering plaintext into workload forms |
-| Machine Templates | Reuse compute and disk definitions across containers, game servers, and databases                            |
+| Product          | Use it for                                                                                                  |
+| ---------------- | ----------------------------------------------------------------------------------------------------------- |
+| Apps             | Create and operate everything a project runs: containers, game servers and databases                        |
+| Container Engine | Build or deploy containerized applications and operate their versions, networking, files, logs, and scaling |
+| Game Engine      | Run catalog game servers with console, files, networking, metrics, and world storage                        |
+| Databases        | Provision PostgreSQL, MySQL, Redis, Valkey, or MongoDB with persistent storage and generated credentials    |
+| Secrets          | Store versioned sensitive values and attach them to apps without entering plaintext into app forms          |
+
+Containers, game servers and databases are all apps: they share one list, one
+create flow and one set of pages. The engine pages describe what is specific to
+each.
 
 Products are created inside a project. Region, availability-zone, permission, plan, and entitlement choices can limit what is available in a particular deployment.

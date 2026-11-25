@@ -39,15 +39,17 @@ resource:action:scope:access
 
 For example, permissions distinguish reading a resource from creating, updating, deleting, operating, executing, scaling, deploying, rolling back, exporting, or rotating it where those actions are supported.
 
-Organization-scoped permissions cover organization settings, audit events, billing, limits, and team management. Project-scoped permissions cover projects and resources such as container services, game services, databases, machine templates, and secrets.
+Organization-scoped permissions cover organization settings, audit events, billing, limits, and team management. Project-scoped permissions cover projects and resources such as apps and secrets.
 
-Container services, game servers, and databases use the same action for the same work:
+Every app, whatever its engine, uses the same `app:*` permission for the same work:
 
-- **Read** shows the workload, its logs, metrics, and events.
-- **Update** changes its settings and its network endpoints and firewall.
-- **Operate** starts, stops, and restarts it (and kills a game server).
-- **Execute** opens its files, and a game server's console.
-- **Archive**, **Restore**, and **Export** manage, restore, and download its storage snapshots and backups.
+- **List** shows the project's apps; **Read** opens an app, its logs, metrics and events.
+- **Create** creates apps; **Update** changes an app's settings, network endpoints and firewall; **Delete** removes it.
+- **Operate** starts, stops, restarts and kills it.
+- **Execute** opens its files and console; **Shell** opens a terminal in it, separately, because a shell can read the app's environment and secrets.
+- **Scale** changes its instances and autoscaler.
+- **Deploy** and **Rollback** change its running version.
+- **Archive**, **Restore** and **Export** manage, restore and download its storage snapshots and backups; Export also covers credentials.
 
 ## Limit a permission to projects
 
