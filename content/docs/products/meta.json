@@ -1,12 +1,4 @@
 {
   "title": "Products",
-  "pages": [
-    "index",
-    "apps",
-    "container-engine",
-    "game-engine",
-    "databases",
-    "idle-sleep",
-    "secrets"
-  ]
+  "pages": ["index", "apps", "secrets"]
 }

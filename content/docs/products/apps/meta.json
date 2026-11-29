@@ -1,0 +1,12 @@
+{
+  "title": "Apps",
+  "icon": "LayoutGrid",
+  "pages": [
+    "index",
+    "create",
+    "containers",
+    "game-servers",
+    "databases",
+    "idle-sleep"
+  ]
+}

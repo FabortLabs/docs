@@ -1,14 +1,14 @@
 ---
-title: Game Engine
+title: Game servers
 description: Deploy and operate catalog-managed, stateful dedicated game servers.
 icon: Gamepad2
 ---
 
-Game Engine runs one stateful dedicated-server instance from a platform-managed game version. Games, versions, images, installers, lifecycle commands, files, ports, variables, resources, and storage are stored in named database fields instead of opaque catalog JSON.
+A game server app runs one stateful dedicated-server instance from a platform-managed game version on the game engine. Games, versions, images, installers, lifecycle commands, files, ports, variables, resources, and storage are stored in named database fields instead of opaque catalog JSON.
 
 ## Create a game server
 
-A game server is an [app](/docs/products/apps). Select **Create app**, choose
+A game server is an [app](/docs/products/apps). Select [Create app](/docs/products/apps/create), choose
 the game and version on the Software step, then pick the provider and region
 and configure it:
 
@@ -44,7 +44,7 @@ Game servers are intentionally single-instance workloads backed by a StatefulSet
 
 Administrators use separate list, create, detail, and edit pages in Operator. The game detail page contains the version table, and versions have their own create and edit pages. Each version names its install strategy, one or more runtime images (each optionally pinned by digest), installer image and script, process lifecycle, readiness check, resource envelope, typed tenant variables, default network endpoints, optional persistent volumes, backup eligibility, file templates, and structured file patches. Nothing in this contract is Minecraft-specific; Minecraft Vanilla and Paper are ordinary seeded entries using the same fields as any SteamCMD, prebuilt-image, or scripted dedicated server.
 
-The repository's `catalog/` folder holds ready-to-import catalog files: Minecraft Vanilla, Paper, Purpur, Folia, Fabric, Forge, and NeoForge across their supported game versions, the Container Engine runtimes, and the database engines. Import them from **Catalog management → Import** in Operator.
+The repository's `catalog/` folder holds ready-to-import catalog files: Minecraft Vanilla, Paper, Purpur, Folia, Fabric, Forge, and NeoForge across their supported game versions, the Container Engine runtimes, and the database engines. Import them with **Import YAML** on Operator's **Catalog management** page.
 
 File templates are created only when the target file does not already exist. Structured patches are enforced during startup. All managed file paths must live inside a declared persistent-volume mount.
 

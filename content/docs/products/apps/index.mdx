@@ -1,0 +1,67 @@
+---
+title: Apps
+description: Everything a project runs, in one list, with one create flow and one set of pages.
+icon: LayoutGrid
+---
+
+Everything a project runs is an **app**: a container, a game server, or a
+database. Open **Apps** in a project to see them all, or use the project's
+Overview, which shows the same apps and their topology.
+
+Each app runs on an **engine**. You never choose the engine directly: it
+follows from what you run. A container image or your code runs on the container
+engine, a catalog game on the game engine, and a catalog database engine (such
+as PostgreSQL) on the database engine. The engine decides what the app can do
+and which pages it has.
+
+| Engine                                           | Runs                                             | Instances                    | Storage                    | Idle sleep |
+| ------------------------------------------------ | ------------------------------------------------ | ---------------------------- | -------------------------- | ---------- |
+| [Containers](/docs/products/apps/containers)     | Your code, built by Fabort, or a container image | 1 to 100, with an autoscaler | Any volumes you add        | Yes        |
+| [Game servers](/docs/products/apps/game-servers) | A catalog game at a chosen version               | 1                            | The game version's volumes | Yes        |
+| [Databases](/docs/products/apps/databases)       | PostgreSQL, MySQL, Redis, Valkey or MongoDB      | 1                            | One data volume            | No         |
+
+VPS, sandboxes, edge functions and workstations are listed as coming later and
+cannot be created yet.
+
+## Create an app
+
+Select **Create app** on the Apps list, the project Overview, or from command
+search. The wizard has five steps: Software, Provider, Region, Configure and
+Review. See [Create an app](/docs/products/apps/create).
+
+## Pages
+
+An app's pages depend on its engine. Opening a page the engine does not have,
+for example by typing its address, shows "Not found".
+
+| Page     | Containers | Game servers | Databases | What it shows                                            |
+| -------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
+| Overview | ✓          | ✓            | ✓         | Status, address, configuration, and runtime actions      |
+| Console  | ✓          | ✓            |           | The app's own process; containers turn it on in Settings |
+| Shell    | ✓          | ✓            | ✓         | A terminal in a running instance                         |
+| Files    | ✓          | ✓            | ✓         | Browse, edit, upload and download files                  |
+| Logs     | ✓          | ✓            | ✓         | Live and stored log lines                                |
+| Metrics  | ✓          | ✓            | ✓         | CPU, memory, network and disk                            |
+| Storage  | ✓          | ✓            | ✓         | Volumes, snapshots, backups and restores                 |
+| Network  | ✓          | ✓            | ✓         | Endpoints and their addresses                            |
+| Scaling  | ✓          |              |           | The autoscaler's settings and decisions                  |
+| Runs     | ✓          |              |           | One-off commands in a new instance                       |
+| Releases |            | ✓            |           | Upgrade to another catalog version                       |
+| Settings | ✓          | ✓            | ✓         | Name, engine settings, idle sleep, deletion              |
+| Activity | ✓          | ✓            | ✓         | Audit events for this app                                |
+
+## Permissions
+
+Every page and action checks its own permission on the server; a hidden
+button is never the only protection. The same `app:*` permissions apply to
+every engine: reading, operating, files and the console, the shell, scaling,
+deploying, exporting and deleting are each granted separately. See
+[Teams and access](/docs/platform/teams-and-access) for the full list.
+
+## Renaming and deleting
+
+Rename an app on its **Settings** page; names are unique in the project across
+every engine. Delete it from the same page, after typing its name to confirm.
+While deletion protection is on, the app cannot be deleted until it is turned
+off. Deleting removes the app's volumes, so take a backup first if you need
+the data.

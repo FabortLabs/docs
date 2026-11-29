@@ -1,21 +1,14 @@
 ---
-title: Apps
-description: Create and operate everything a project runs, from one list and one create flow.
-icon: LayoutGrid
+title: Create an app
+description: The five-step wizard that creates containers, game servers and databases.
+icon: CirclePlus
 ---
-
-Everything a project runs is an **app**: a container, a game server, or a
-database. Each app runs on an **engine**, and the engine decides what the app
-can do and which pages it has. Open **Apps** in a project to see them all, or
-use the project's Overview, which shows the same apps and their topology.
-
-## Create an app
 
 Select **Create app** on the Apps list, the project Overview, or from command
 search ("Create an app"). Creating an app needs the `app:create` permission.
 The wizard has five steps.
 
-### 1. Software
+## 1. Software
 
 Choose what to run:
 
@@ -26,19 +19,19 @@ Choose what to run:
 | Template        | A ready-made app. Its inputs are asked for here; secret inputs come from your project's secrets.                                                                                               |
 | Container image | A public image, or a private one pulled with a stored registry credential. **Check** confirms the image exists and shows its architectures and exposed ports.                                  |
 
-Edge functions and workstations are listed as coming later and cannot be
-chosen yet.
+VPS, sandboxes, edge functions and workstations are listed as coming later and
+cannot be chosen yet.
 
 Fabort checks the source before you can continue: that the repository, image
 or upload can be read, which architectures it runs on, and which ports it
 exposes. Those ports become the app's starting endpoints.
 
-### 2. Provider
+## 2. Provider
 
 Choose who hosts the hardware. Only providers that can run the chosen source
 are listed; when there is just one, it is chosen for you.
 
-### 3. Region
+## 3. Region
 
 Regions are grouped by continent. A region shows why it cannot be chosen for
 the size picked so far:
@@ -52,7 +45,7 @@ the size picked so far:
 Under **Advanced placement** you can pick a zone. **Automatic** lets Fabort
 choose the zone with the most room.
 
-### 4. Configure
+## 4. Configure
 
 - **Name**: lowercase letters, digits and hyphens, at most 48 characters,
   unique in the project. The wizard suggests one from the source and checks it
@@ -71,14 +64,16 @@ choose the zone with the most room.
   address names and public ports. Containers and databases can add, change
   and remove endpoints, up to 16. Leave address names and public ports empty
   to let Fabort assign them.
-- **Scaling** (containers only): the minimum and maximum instances, up to
-  100 and your plan's limit, and the CPU target. An app with volumes runs one
-  instance.
+- **Scaling**: for containers, the minimum and maximum instances, up to 100
+  and your plan's limit, and the CPU target; a container with volumes runs one
+  instance. Containers and game servers can also **Sleep when idle**: the app
+  stops after 15 minutes without use and starts again on the next request (see
+  [Idle sleep](/docs/products/apps/idle-sleep)). Databases do not sleep.
 - **Settings**: the software's settings. Secret settings are read from your
   project's secrets and never typed into the wizard. Databases take no
   settings; their credentials are generated.
 
-### 5. Review
+## 5. Review
 
 The review shows exactly what will be created, with an **Edit** link back to
 each step, and lists anything still missing. **Create app** stays disabled
@@ -86,14 +81,16 @@ until every answer the wizard depends on has loaded for your current choices:
 the catalog, the source check, providers, regions, your plan and the name
 check. If any of them failed to load, the wizard says so instead of guessing.
 
-Backups and idle sleep are turned on after the app is created, from its pages.
+Backups are taken from the app's **Storage** page once it exists; scheduled
+backups are not available yet. The idle time before sleep is changed later on
+the app's **Settings** page.
 
 When Fabort refuses a create, the wizard opens the step that fixes it, with the
 reason beside the control: a taken name opens Configure, a full region opens
 Region. A refusal no step can fix, such as provisioning being paused, stays on
 the review.
 
-### Drafts
+## Drafts
 
 Your choices are kept in this browser tab while you work, separately for each
 organization and project. Opening the wizard again restores them ("Picked up
@@ -105,32 +102,5 @@ the steps says which.
 **Esc** closes the wizard, asking first if there is something to lose;
 **Enter** moves to the next step.
 
-## Operate an app
-
-An app's pages depend on its engine. Opening a page the engine does not have,
-for example by typing its address, shows "Not found".
-
-| Page     | Containers | Game servers | Databases | What it shows                                            |
-| -------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
-| Overview | ✓          | ✓            | ✓         | Status, address, configuration, and runtime actions      |
-| Console  | ✓          | ✓            |           | The app's own process; containers turn it on in Settings |
-| Shell    | ✓          | ✓            | ✓         | A terminal in a running instance                         |
-| Files    | ✓          | ✓            | ✓         | Browse, edit, upload and download files                  |
-| Logs     | ✓          | ✓            | ✓         | Live and stored log lines                                |
-| Metrics  | ✓          | ✓            | ✓         | CPU, memory, network and disk                            |
-| Storage  | ✓          | ✓            | ✓         | Volumes, snapshots, backups and restores                 |
-| Network  | ✓          | ✓            | ✓         | Endpoints and their addresses                            |
-| Scaling  | ✓          |              |           | The autoscaler's settings and decisions                  |
-| Runs     | ✓          |              |           | One-off commands in a new instance                       |
-| Releases |            | ✓            |           | Upgrade to another catalog version                       |
-| Settings | ✓          | ✓            | ✓         | Name, engine settings, idle sleep, deletion              |
-| Activity | ✓          | ✓            | ✓         | Audit events for this app                                |
-
-Each page also needs its permission: reading, operating, the shell, executing
-in the console, scaling and deleting are separate `app:*` permissions (see
-[Teams and access](/docs/platform/teams-and-access)).
-
-The engine pages describe what is specific to each engine:
-[Container Engine](/docs/products/container-engine),
-[Game Engine](/docs/products/game-engine) and
-[Databases](/docs/products/databases).
+Once the app exists, its pages depend on its engine: see
+[Apps](/docs/products/apps).

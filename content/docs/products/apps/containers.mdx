@@ -1,12 +1,13 @@
 ---
-title: Container Engine
-description: Build, deploy, version, expose, and observe container services.
+title: Containers
+description: Build, deploy, version, expose, and observe container apps.
 icon: Container
 ---
 
-Container Engine runs a containerized application as a versioned service. A
-container is an [app](/docs/products/apps): create it with **Create app**, and
-operate it from its app pages.
+A container app runs your code, built by Fabort, or a container image, as a
+versioned service on the container engine. Create it with
+[Create app](/docs/products/apps/create) and operate it from its
+[app pages](/docs/products/apps#pages).
 
 ## Sources
 
@@ -40,7 +41,7 @@ Services replace their single active deployment immediately and retain up to 100
 
 The wizard shows what your plan has left beside each size control and in its summary. Reservations include every app in every project and use each running app's maximum replica count; stopped apps reserve no CPU or memory. Fabort checks quotas again when a change is submitted.
 
-New volumes default to 1 GiB and are checked against the current plan. Existing volumes above a lowered plan limit remain editable without expansion; new disks and increases still require quota. The same growth-only checks apply to workload replica, volume-count, and environment-count limits.
+A volume added in the wizard starts at 1,024 MiB (1 GiB) and is checked against the current plan. Existing volumes above a lowered plan limit remain editable without expansion; new disks and increases still require quota. The same growth-only checks apply to workload replica, volume-count, and environment-count limits.
 
 ## Operate a service
 
@@ -49,7 +50,7 @@ The app's **Overview** shows service status, ready and desired replicas, the act
 The other app pages provide:
 
 - **Scaling** — configure the autoscaler and see why it chose the current replica count (see [Autoscaling](#autoscaling)).
-- **Network** — create, edit, and remove HTTP, HTTPS, TLS, TCP, and UDP endpoints with internal or public exposure. The endpoint name is the default hostname label, and the complete hostname and availability state appear below the name while you type.
+- **Network** — create, edit, and remove HTTP, HTTPS, TLS, TCP, and UDP endpoints with internal or public exposure. Type a hostname label to choose the address, or leave it empty and Fabort assigns the app's name with a short random suffix. The complete hostname and whether it is free appear below the label while you type.
 - **Files** — choose a running pod, browse directories, read and write files, create directories, delete paths, download a file or a folder as `.tar.gz`, and upload files up to 512 MiB.
 - **Logs** — stream container logs, inspect pod issues and Kubernetes events, and copy visible log lines. **History** reads stored lines within the plan's log retention.
 - **Shell** — an interactive terminal in a running pod (`bash` when the image has it, otherwise `sh`). It needs the `app:shell` permission, which is separate from execute because a shell can read the service's environment and secrets. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
@@ -81,7 +82,7 @@ A service can have three checks, each optional:
 | Thresholds        | Successes in a row before an instance counts as healthy (readiness only, 1–10) and failures in a row before it is not (default 3). |
 | Initial delay     | Seconds after the container starts before the first check.                                                                         |
 
-Simple HTTP, HTTPS, TCP and gRPC checks are run by Kubernetes. Checks that match a response, send a payload or a PROXY header, or use HTTP/2 or SSL run in a small health-check sidecar next to each instance, which checks the container on localhost. HTTPS, HTTP/2 and SSL checks do not verify the certificate. Failed checks appear on the service's timeline. Services created before these options keep their readiness and liveness paths as HTTP checks until the settings are saved.
+Simple HTTP, HTTPS, TCP and gRPC checks are run by Kubernetes. Checks that match a response, send a payload or a PROXY header, or use HTTP/2 or SSL run in a small health-check sidecar next to each instance, which checks the container on localhost. HTTPS, HTTP/2 and SSL checks do not verify the certificate. Failed checks appear on the service's timeline.
 
 ## Autoscaling
 
