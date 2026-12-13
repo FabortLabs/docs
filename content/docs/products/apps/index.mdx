@@ -50,6 +50,18 @@ for example by typing its address, shows "Not found".
 | Settings | ✓          | ✓            | ✓         | Name, engine settings, idle sleep, deletion              |
 | Activity | ✓          | ✓            | ✓         | Audit events for this app                                |
 
+## Reading configuration through the API
+
+Send `GET /rest/v1/apps/{organization_id}/{project_id}/{app_id}/configuration`
+with permission to read the app. The response has a top-level `engine` field
+alongside the workload fields. Use its value to select the configuration
+format for `container`, `game` or `database`.
+
+For containers and games, send `PUT` to the same path with the engine's
+update fields and permission to update the app. The server determines the
+engine from the app ID. The response includes the same `engine` field.
+Database configuration is read-only on this route.
+
 ## Permissions
 
 Every page and action checks its own permission on the server; a hidden
