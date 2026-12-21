@@ -9,7 +9,7 @@ COPY docs .
 RUN npm run postinstall
 RUN npm run build
 
-FROM nginx:1.27-alpine
+FROM nginx:1.30.9-alpine
 
 COPY docs/nginx.conf /etc/nginx/conf.d/default.conf
 COPY --from=build /app/docs/.output/public /usr/share/nginx/html
