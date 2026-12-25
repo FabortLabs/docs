@@ -45,7 +45,7 @@ A volume added in the wizard starts at 1,024 MiB (1 GiB) and is checked against 
 
 ## Operate a service
 
-The app's **Overview** shows service status, ready and desired replicas, the active version, endpoint, current configuration, and recent deployments. Start, stop, kill, and restart require operate permission and act on the active version. A request for an older revision is rejected so a stale page cannot stop a newer rollout.
+The app's **Overview** shows service status, ready and desired replicas, the active version, endpoint, current configuration, and recent deployments. Start, stop, kill, and restart require operate permission and act on the whole app. **Kill** stops it at once, without waiting for a graceful shutdown; it stays stopped until you start it.
 
 The other app pages provide:
 
