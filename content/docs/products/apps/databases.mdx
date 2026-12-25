@@ -4,7 +4,7 @@ description: Provision project databases with persistent storage and secret-back
 icon: Database
 ---
 
-Fabort can provision PostgreSQL, MySQL, Redis, Valkey, and MongoDB instances in a project. Valkey is wire compatible with Redis, so Redis clients and `redis://` URLs connect to it unchanged.
+Fabort can provision PostgreSQL, MySQL, MariaDB, Redis, Valkey, and MongoDB instances in a project. Valkey is wire compatible with Redis, so Redis clients and `redis://` URLs connect to it unchanged.
 
 ## Create a database
 
@@ -21,7 +21,7 @@ Names are lowercase letters, digits and hyphens, up to 48 characters.
 
 ## Connect
 
-Overview displays engine, version, status, host, port, username, storage and size. A **Connect** panel lists a connection URL and the matching command line client (`psql`, `mysql`, `redis-cli`, `valkey-cli`, or `mongosh`) for the engine. The password is never shown: the commands read it from a `DB_PASSWORD` environment variable. Passwords are managed through Secrets; when a credential secret is attached, use **Open** to inspect it if your permissions allow secret-value access.
+Overview displays engine, version, status, host, port, username, storage and size. A **Connect** panel lists a connection URL and the matching command line client (`psql`, `mysql`, `mariadb`, `redis-cli`, `valkey-cli`, or `mongosh`) for the engine. The password is never shown: the commands read it from a `DB_PASSWORD` environment variable. Passwords are managed through Secrets; when a credential secret is attached, use **Open** to inspect it if your permissions allow secret-value access.
 
 An address ending in `.svc.cluster.local` is internal to the runtime network. In that state, the frontend reports that the external endpoint is pending and the Connect panel stays empty until an endpoint with an address is active.
 

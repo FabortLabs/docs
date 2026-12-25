@@ -14,11 +14,11 @@ engine, a catalog game on the game engine, and a catalog database engine (such
 as PostgreSQL) on the database engine. The engine decides what the app can do
 and which pages it has.
 
-| Engine                                           | Runs                                             | Instances                    | Storage                    | Idle sleep |
-| ------------------------------------------------ | ------------------------------------------------ | ---------------------------- | -------------------------- | ---------- |
-| [Containers](/docs/products/apps/containers)     | Your code, built by Fabort, or a container image | 1 to 100, with an autoscaler | Any volumes you add        | Yes        |
-| [Game servers](/docs/products/apps/game-servers) | A catalog game at a chosen version               | 1                            | The game version's volumes | Yes        |
-| [Databases](/docs/products/apps/databases)       | PostgreSQL, MySQL, Redis, Valkey or MongoDB      | 1                            | One data volume            | No         |
+| Engine                                           | Runs                                                 | Instances                    | Storage                    | Idle sleep |
+| ------------------------------------------------ | ---------------------------------------------------- | ---------------------------- | -------------------------- | ---------- |
+| [Containers](/docs/products/apps/containers)     | Your code, built by Fabort, or a container image     | 1 to 100, with an autoscaler | Any volumes you add        | Yes        |
+| [Game servers](/docs/products/apps/game-servers) | A catalog game at a chosen version                   | 1                            | The game version's volumes | Yes        |
+| [Databases](/docs/products/apps/databases)       | PostgreSQL, MySQL, MariaDB, Redis, Valkey or MongoDB | 1                            | One data volume            | No         |
 
 VPS, sandboxes, edge functions and workstations are listed as coming later and
 cannot be created yet.
