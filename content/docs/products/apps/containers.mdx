@@ -50,7 +50,7 @@ The app's **Overview** shows service status, ready and desired replicas, the act
 The other app pages provide:
 
 - **Scaling** — configure the autoscaler and see why it chose the current replica count (see [Autoscaling](#autoscaling)).
-- **Network** — create, edit, and remove HTTP, HTTPS, TLS, TCP, and UDP endpoints with internal or public exposure. Type a hostname label to choose the address, or leave it empty and Fabort assigns the app's name with a short random suffix. The complete hostname and whether it is free appear below the label while you type.
+- **Network** — create, edit, and remove HTTP, TCP, and UDP endpoints, reachable from this project only or from the internet. A public HTTP endpoint always gets an `https://` address: Fabort holds the certificate and your app serves plain HTTP on its port. A public TCP or UDP endpoint gets a public IP and port; use TCP when your app handles TLS itself. For HTTP, type an address name to choose the address, or leave it empty to use the endpoint's name. The complete hostname and whether it is free appear below the label while you type.
 - **Files** — choose a running pod, browse directories, read and write files, create directories, delete paths, download a file or a folder as `.tar.gz`, and upload files up to 512 MiB.
 - **Logs** — stream container logs, inspect pod issues and Kubernetes events, and copy visible log lines. **History** reads stored lines within the plan's log retention.
 - **Shell** — an interactive terminal in a running pod (`bash` when the image has it, otherwise `sh`). It needs the `app:shell` permission, which is separate from execute because a shell can read the service's environment and secrets. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
@@ -112,7 +112,7 @@ The Scaling page shows the latest decision in words, the signals and what each a
 </Callout>
 
 Endpoint names are immutable after creation. To rename one, delete it and
-create a replacement. Public HTTP, HTTPS, and TLS hostname labels can be edited and are verified before
+create a replacement. The address name of a public HTTP endpoint can be edited and is verified before
 the mutation is enabled. A response may be pending while the network controller
 applies the change. The previous hostname stays reserved until the new route is
 ready; failed changes remain observable and are retried by the controller.

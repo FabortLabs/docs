@@ -6,6 +6,7 @@
     "teams-and-access",
     "billing-and-usage",
     "audit-logs",
-    "account-and-security"
+    "account-and-security",
+    "api"
   ]
 }

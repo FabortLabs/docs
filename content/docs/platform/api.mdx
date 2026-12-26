@@ -1,0 +1,83 @@
+---
+title: API
+description: Create keys and control Fabort from scripts, CI and your own tools.
+icon: Terminal
+---
+
+Anything you do to an app or secret in Studio is a request to the Fabort API. With an API key, your own programs can make the same requests.
+
+## Create a key
+
+1. Select an organization and open **Settings**, then **API keys**.
+2. Select **New key** and name it after where it will be used.
+3. Choose the projects it can reach and when it expires.
+4. Choose its access: **Read only**, **Everything** you can do, or single permissions.
+5. Copy the key. It is shown once; Fabort keeps only a hash of it.
+
+If the page says the API is not available to you, it also says why, such as a plan that does not include it.
+
+## Make a request
+
+Send the key as a bearer token. Studio shows this command with the API's address filled in when it creates a key:
+
+```bash
+curl "$FABORT_API/api-key" -H "Authorization: Bearer $FABORT_API_KEY"
+```
+
+It answers with the key's own name, permissions, projects and expiry. The examples below use the same address, which ends in `/rest/v1`.
+
+List a project's apps:
+
+```bash
+curl "$FABORT_API/apps/$ORGANIZATION_ID/$PROJECT_ID" \
+  -H "Authorization: Bearer $FABORT_API_KEY"
+```
+
+Restart one:
+
+```bash
+curl -X PUT "$FABORT_API/apps/$ORGANIZATION_ID/$PROJECT_ID/$APP_ID/restart" \
+  -H "Authorization: Bearer $FABORT_API_KEY"
+```
+
+Both IDs are in the address bar while a project is open, and in the menu on its card.
+
+## Common requests
+
+| Request                                                | Does                    |
+| ------------------------------------------------------ | ----------------------- |
+| `GET /organizations/{organization_id}/projects`        | Lists projects          |
+| `GET /apps/{organization_id}/{project_id}`             | Lists apps              |
+| `POST /apps/{organization_id}/{project_id}`            | Creates an app          |
+| `GET /apps/{organization_id}/{project_id}/{app_id}`    | Reads an app            |
+| `DELETE /apps/{organization_id}/{project_id}/{app_id}` | Deletes an app          |
+| `PUT …/{app_id}/start`, `/stop`, `/restart`            | Changes whether it runs |
+| `PUT …/{app_id}/scale`                                 | Changes its instances   |
+| `GET …/{app_id}/logs`                                  | Reads its logs          |
+| `GET /secrets?organization_id=…&project_id=…`          | Lists secrets           |
+
+## What a key can do
+
+A key does what **both** it and the person who created it may do. If that person leaves the organization or loses a permission, the key loses it too. If their account is suspended, the key stops working.
+
+A key cannot create or revoke keys, manage accounts, teams or billing, or open a live connection such as a console or terminal. Those requests answer `403`.
+
+Changes made with a key appear in **Activity** under its creator, marked as made with an API key.
+
+## Errors and limits
+
+Errors are JSON with a stable `code` for programs and an `error` message for people.
+
+| Status                        | Meaning                                                                        |
+| ----------------------------- | ------------------------------------------------------------------------------ |
+| `401` with `api_key.invalid`  | The key is wrong, expired or revoked.                                          |
+| `402` with `quota.restricted` | Your organization cannot use the API or feature now. The message says why.     |
+| `403`                         | The key or its creator lacks the permission, or keys cannot make this request. |
+| `429`                         | Too many requests. Wait for the seconds in `Retry-After`.                      |
+
+All keys of an organization share one request limit.
+
+<Callout type="warn" title="Treat a key like a password">
+  Keep it in your CI's secret store, never in code. If one leaks, open **API
+  keys** and select **Revoke**; it stops working at once.
+</Callout>
