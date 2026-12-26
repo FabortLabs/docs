@@ -12,7 +12,7 @@ To create an organization:
 
 1. Open **Organizations**.
 2. Select **Create Organization**.
-3. Enter a name of at least two characters.
+3. Enter a name of at least two characters, and a description if you want one.
 4. Select **Create Organization**.
 
 After creation, Fabort opens the organization's Projects page.
@@ -26,7 +26,7 @@ The organization Settings page shows the organization's name, slug, ID, plan, de
 - Change the name and description.
 - Upload, replace, or remove the logo.
 
-The slug and organization ID are stable identifiers displayed for reference; the current interface does not edit them.
+The slug and organization ID never change. Copy them from the Details section when support or the API asks for them.
 
 ### Leave or delete an organization
 
@@ -43,12 +43,18 @@ To create a project:
 1. Select the target organization.
 2. Open **Projects**.
 3. Select **Create Project**.
-4. Enter a project name.
+4. Enter a project name, and a description if you want one. The description is shown on the project's card.
 5. Select **Create Project**.
 
 Creating projects requires project-create permission. Fabort opens the new project after it is created.
 
 Each project exposes its ID, status, and last-deployed value. You can copy the project ID from the project list's action menu.
+
+To go back to the organization from inside a project, select the organization's name with the arrow at the start of the tab row. The path at the top of the page switches between organizations, projects and apps.
+
+## Project settings
+
+Users with project-update permission can change the project's name and description. The project ID and slug never change.
 
 ## Project contents
 
