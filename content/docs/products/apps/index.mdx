@@ -38,8 +38,8 @@ for example by typing its address, shows "Not found".
 | -------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
 | Overview | ✓          | ✓            | ✓         | Status, address, configuration, and runtime actions      |
 | Console  | ✓          | ✓            | ✓         | What the app prints, live and stored, and where you type |
-| Shell    | ✓          | ✓            | ✓         | A terminal in a running instance                         |
-| Files    | ✓          | ✓            | ✓         | Browse, edit, upload and download files                  |
+| Shell    | ✓          | ✓            | ✓         | A terminal in the app, or on its storage while stopped   |
+| Files    | ✓          | ✓            | ✓         | Browse, edit, move, compress, upload and download files  |
 | Metrics  | ✓          | ✓            | ✓         | CPU, memory, network, disk and availability              |
 | Storage  | ✓          | ✓            | ✓         | Volumes, snapshots, backups and restores                 |
 | Network  | ✓          | ✓            | ✓         | Endpoints and their addresses                            |
@@ -50,13 +50,25 @@ for example by typing its address, shows "Not found".
 | Settings | ✓          | ✓            | ✓         | Name, engine settings, idle sleep, deletion              |
 | Activity | ✓          | ✓            | ✓         | Who changed this app, and when                           |
 
-## Files while an app is stopped
+## Work with several files
+
+In Files, tick files and folders to act on up to 200 of them at once: download
+them as one `.tar.gz`, compress them into a new archive, move or delete them.
+An archive can be unpacked into a folder you choose, which replaces files of the
+same name. Archives can be `.tar.gz` or `.tar`. A `.zip` can be made only while
+the app runs and its image has the `zip` program.
+
+## Files and the shell while an app is stopped
 
 Files works whether the app runs or not. While it is stopped or asleep, Fabort
 opens its storage for you, which can take up to a minute the first time, and
 closes it again when it is no longer used. Only what is on the app's volumes is
 there; the rest of a container's file system exists only while it runs. A
 stopped app is not started by this.
+
+The shell works the same way. It opens on the app's storage with basic tools,
+not the app's own programs, and only changes in the storage folders are kept. An
+app without a volume has nothing to open while it is stopped.
 
 ## Availability
 
