@@ -27,11 +27,10 @@ Fresh installations seed Minecraft Vanilla and Minecraft Paper versions. Adminis
 
 ## Operate a server
 
-- **Overview** reports runtime status, endpoint, release, configuration, health and events, and supports restart.
-- **Console** streams the game console for the selected running pod and accepts commands.
+- **Overview** reports runtime status (a new server reads **Installing**, then **Starting** while it loads, then **Ready**), endpoint, release, configuration, health and events, and supports restart.
+- **Console** shows what the server prints. While the game installs, **Live** shows the installer's output; once the server runs, it streams the server console and accepts commands, which needs execute permission. **History** reads stored lines within the plan's log retention.
 - **Shell** opens an interactive terminal in the server pod. It needs the `app:shell` permission. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
 - **Files** provides pod file browsing, reading, writing, directory creation, and deletion.
-- **Logs** shows the latest lines from the server pod, with search and a per-pod filter; **History** reads stored lines within the plan's log retention.
 - **Metrics** charts CPU, memory, network, disk, IOPS, replicas, pods, and events.
 - **Storage** lists the version's persistent volumes and their backups.
 - **Network** shows the endpoints and their addresses.

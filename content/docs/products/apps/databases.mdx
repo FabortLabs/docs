@@ -30,14 +30,14 @@ An address ending in `.svc.cluster.local` is internal to the runtime network. In
 - **Overview**: status, host health, connection details, and the Connect panel, with **Start**, **Stop**, and **Restart**. Restart replaces the running pod and keeps its data; a stopped database must be started instead.
 - **Shell**: an interactive terminal in a database pod, for tools such as `psql` or `redis-cli`. It needs the `app:shell` permission, because the pod's environment holds the database credentials. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded.
 - **Files**: browse and edit files in the database pod.
-- **Logs**: the latest lines from the database pods, with search and a per-pod filter. **History** reads stored lines within the plan's log retention.
+- **Console**: the latest lines from the database pods, with search and a per-pod filter. **History** reads stored lines within the plan's log retention.
 - **Metrics**: CPU, memory, network, and disk charts for a chosen time range and resolution. When nothing was reported for the window the page says so instead of drawing empty charts.
 - **Storage**: volume status, snapshots, backups, restores, and volume expansion.
 - **Network**: add, change, or remove endpoints.
 - **Settings**: the name, a description, labels, deletion protection, the credential secret, and the delete action.
 - **Activity**: changes to this database, such as start, stop, restart, and delete.
 
-Logs and metrics require `app:read`; start, stop, and restart require `app:operate`. Deletion protection is enforced by the API: while it is on, the database cannot be deleted from Studio or Operator until it is turned off.
+The console and metrics require `app:read`; start, stop, and restart require `app:operate`. Deletion protection is enforced by the API: while it is on, the database cannot be deleted from Studio or Operator until it is turned off.
 
 ## Delete a database
 
