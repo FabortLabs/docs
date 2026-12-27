@@ -16,13 +16,15 @@ The project Audit Log narrows events to one project, including its apps, secrets
 
 Both views show:
 
-- Event time
-- Action and resource type
-- Project ID and service kind when present
-- Service name, resource ID, or event ID
-- Optional reason
-- Outcome
-- Actor user ID
+- The exact event time, with how long ago it was
+- The action, and the app or project it changed as a link
+- An optional reason
+- The outcome
+- The person who did it, as a link to their page in the organization
+
+Hover an app or a person for a short card about them. Select a row for the event's identifiers. When someone from Fabort acted on your organization, the event names Fabort support instead of a person.
+
+A person's page, also reached from **People > Users**, lists their teams and what they did in the organization.
 
 The view requests up to 200 events and refreshes every 15 seconds. Tables provide search, filtering, sorting, column controls, and pagination when events are available.
 
