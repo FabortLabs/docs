@@ -1,0 +1,37 @@
+---
+title: Storage
+description: Volumes that keep an app's files, and how to resize, back up and restore them.
+icon: HardDrive
+---
+
+A volume is a disk your app sees as a folder. Files inside it survive restarts, new versions and new images; files anywhere else are lost when the app restarts. An app with a volume runs one instance, because the disk attaches to one server at a time.
+
+The app's **Storage** page lists its volumes with their size, what the files use, and their snapshots and backups.
+
+## Change the size
+
+Choose **Change size** beside a volume. Sizes are whole MiB.
+
+- **Larger** takes effect while the app runs.
+- **Smaller** can go down to what the files use plus a tenth and 64 MiB. A disk cannot shrink in place, so Fabort copies the files to a smaller disk. A running app is stopped for the copy and started again after, which takes longer the more files there are. If the files do not fit or the copy fails, the app goes back to its old volume with nothing changed.
+
+Shrinking deletes the volume's snapshots, because they live inside the old disk. Backups stay. Changing a size needs the **Update** permission.
+
+## Snapshots and backups
+
+- A **snapshot** is quick and lives inside the volume. It is lost with the volume.
+- A **backup** is copied to separate storage, and survives the volume being replaced.
+
+One taken while the app runs holds what was on the disk at that moment, as after a power cut. Stop the app first if it has to be exact.
+
+### Scheduled backups
+
+Under **Scheduled backups**, choose every 6 hours, every day or every week, and how many to keep. You can also choose the schedule when you create the app. A new schedule takes its first backup after about an hour.
+
+Fabort deletes the oldest scheduled backup once there are more than you keep. Backups you create yourself are never deleted, but they count toward the same limit of your plan. If a backup fails, for example because the plan's limit is reached, the page says why and Fabort tries again an hour later. Schedules need the **Archive** permission.
+
+## Restore
+
+**Restore** replaces every volume of the app with a snapshot or a backup. Fabort prepares the new disks while the app runs, stops it only to switch over, and starts it again. An app that was stopped stays stopped. If the restore fails, the app keeps its current volumes.
+
+**Restore from archive** does the same with a `.tar.gz` you upload, laid out as the downloads are. Restoring needs only the **Restore** permission, also for the stop and start that belong to it.
