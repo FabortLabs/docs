@@ -14,20 +14,16 @@ The organization Audit Log includes organization-wide events across projects, ap
 
 The project Audit Log narrows events to one project, including its apps, secrets, and project changes.
 
-Both views show:
+Both views open with how much happened today and over the last seven days, who was most active, and when the latest event was. Below that, events run newest first under the day they happened on. Each one says who did what to which app or project, with links to both, the exact time and how long ago it was, and is marked when it failed.
 
-- The exact event time, with how long ago it was
-- The action, and the app or project it changed as a link
-- An optional reason
-- The outcome
-- The person who did it, as a link to their page in the organization
+Hover an app or a person for a short card about them. Select an event for its identifiers. When someone from Fabort acted on your organization, the event names Fabort support instead of a person.
 
-Hover an app or a person for a short card about them. Select a row for the event's identifiers. When someone from Fabort acted on your organization, the event names Fabort support instead of a person.
+Narrow the list by type, action or person, or select a row in the **By type** and **By person** cards. Search looks through the events loaded so far; **Load older events** adds more. How far back events go depends on your plan.
 
 A person's page, also reached from **People > Users**, lists their teams and what they did in the organization.
 
-The view requests up to 200 events and refreshes every 15 seconds. Tables provide search, filtering, sorting, column controls, and pagination when events are available.
+An app's **Activity** page shows the same view for that app alone. The list refreshes every 15 seconds.
 
-Service detail pages can also expose resource-specific audit views, such as a container service or game server audit log.
+**Export CSV** saves the events that match the filters, up to the latest 10,000, with their identifiers. It needs the audit export permission, which is separate from reading.
 
 Audit visibility is permission-controlled. Organization audit and project audit use distinct read permissions, so access to one scope does not imply access to the other.

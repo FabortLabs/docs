@@ -19,7 +19,7 @@ and configure it:
 
 Fabort picks the version's runtime image built for the chosen cluster's architecture.
 
-Images, digests, installation scripts, startup and stop commands, managed files, and storage mount paths are controlled by the selected version. Network endpoints come from the version. Tenants cannot substitute arbitrary images or commands. A version can use a prebuilt image, SteamCMD, or an installer image and bounded installation script. Images are named by tag and may be pinned to a `sha256` digest for reproducible installs; a pinned digest is always verified. Installers run against persistent storage before the game starts.
+Images, digests, installation scripts, the stop command, managed files, and storage mount paths are controlled by the selected version. Network endpoints come from the version. The startup command can be changed later on the server's **Startup** page, and the image can be any of the version's own; other images cannot be used. A version can use a prebuilt image, SteamCMD, or an installer image and bounded installation script. Images are named by tag and may be pinned to a `sha256` digest for reproducible installs; a pinned digest is always verified. Installers run against persistent storage before the game starts.
 
 Target ports are container-local and may safely use the same number in every tenant workload. HTTP uses hostname gateway routing, and public TCP and UDP endpoints receive an address and port from the selected cluster's configured pool through an atomic allocation claim. Users may choose the address name or request a public port; blank fields request automatic assignment. Tenants never share the same public hostname or public IP, port, and protocol tuple, and creation fails cleanly when no compatible route or allocation pool is available.
 
@@ -30,11 +30,12 @@ Fresh installations seed Minecraft Vanilla and Minecraft Paper versions. Adminis
 - **Overview** reports runtime status (a new server reads **Installing**, then **Starting** while it loads, then **Ready**), endpoint, release, configuration, health and events, and supports restart.
 - **Console** shows what the server prints, from its installer onwards, and how long it has been up. Scroll up for earlier lines, as far back as the plan's log retention. While the server runs you can send it commands, which needs execute permission.
 - **Shell** opens an interactive terminal in the server pod. It needs the `app:shell` permission. Each session runs in one running pod you choose, ends after 15 minutes without input or at the stream's maximum length, and closes with a reason when the pod is replaced or your access changes. Opening and closing a session are audited with the pod and duration; keystrokes are not recorded. Images without `/bin/sh` cannot open a shell.
-- **Files** provides pod file browsing, reading, writing, directory creation, and deletion.
-- **Metrics** charts CPU, memory, network, disk, IOPS, replicas, pods, and events.
+- **Files** provides file browsing, reading, writing, directory creation, and deletion, also while the server is stopped.
+- **Metrics** charts CPU, memory, network, disk, IOPS, replicas, pods, and events, and shows the server's availability.
 - **Storage** lists the version's persistent volumes and their backups.
 - **Network** shows the endpoints and their addresses.
-- **Releases** upgrades to another catalog version while the server is stopped. Persistent volumes are retained; a failed Kubernetes apply attempts to restore the previous workload definition.
+- **Startup** changes how the server starts. The command may use the version's variables in double braces, such as `{{MAX_PLAYERS}}`, which are replaced with their values, quoted. You can also pick another of the version's images, such as another Java version, and set the version's variables. Saving restarts a running server, and emptying the command or an optional variable returns it to the version's default. Changes need permission to update the app.
+- **Releases** upgrades to another catalog version while the server is stopped. Persistent volumes are retained, and a startup command of your own is replaced by the new version's; a failed Kubernetes apply attempts to restore the previous workload definition.
 - **Activity** shows events scoped to the server.
 
 Game servers are intentionally single-instance workloads backed by a StatefulSet, headless Service, and platform-managed persistent volume claims. Delete a game server from its **Settings** page; create a backup before deleting data you need to retain.
