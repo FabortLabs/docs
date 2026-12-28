@@ -78,13 +78,12 @@ organization's limit.
 
 ## Usage
 
-The Usage page shows the organization's plan and how much of each limit is
-used, with warnings near and over a limit. It also shows resources by project,
-the workloads holding CPU, memory and disk, and any workloads stopped for being
-over a limit. For a chosen month it adds metered consumption by day and by
-project, along with today's log volume and the current log and metric
-retention. Metered consumption is only shown where usage rollups are enabled
-for the deployment; otherwise the page says the data is unavailable.
+The Usage page starts with the plan's biggest limits, such as CPU, memory and
+disk, and warns near and over any limit. Below them it lists apps stopped for
+being over a limit, what each project is set to use, and what apps really used
+in a chosen month, by day and by project. Everything in your plan, at the
+bottom, opens every limit, log and metric retention included. Monthly usage is
+only shown where usage metering is enabled for the deployment.
 
 CockroachDB is authoritative for commerce and money. ScyllaDB holds plans,
 assignments and limits. ClickHouse holds telemetry and metering rollups.
