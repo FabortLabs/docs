@@ -7,7 +7,7 @@
     "containers",
     "game-servers",
     "databases",
-    "storage",
+    "volumes",
     "idle-sleep"
   ]
 }

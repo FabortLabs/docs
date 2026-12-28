@@ -1,12 +1,12 @@
 ---
-title: Storage
+title: Volumes
 description: Volumes that keep an app's files, and how to resize, back up and restore them.
 icon: HardDrive
 ---
 
 A volume is a disk your app sees as a folder. Files inside it survive restarts, new versions and new images; files anywhere else are lost when the app restarts. An app with a volume runs one instance, because the disk attaches to one server at a time.
 
-The app's **Storage** page lists its volumes with their size, what the files use, and their snapshots and backups.
+The app's **Volumes** page lists its volumes with their size, what the files use, and their snapshots and backups.
 
 ## Change the size
 
@@ -15,7 +15,7 @@ Choose **Change size** beside a volume. Sizes are whole MiB.
 - **Larger** takes effect while the app runs.
 - **Smaller** can go down to what the files use plus a tenth and 64 MiB. A disk cannot shrink in place, so Fabort copies the files to a smaller disk. A running app is stopped for the copy and started again after, which takes longer the more files there are. If the files do not fit or the copy fails, the app goes back to its old volume with nothing changed.
 
-Shrinking deletes the volume's snapshots, because they live inside the old disk. Backups stay. Changing a size needs the **Update** permission.
+Shrinking deletes the volume's snapshots, because they live inside the old disk. Backups stay. Changing a size needs the `app.volumes:update` permission.
 
 ## Snapshots and backups
 

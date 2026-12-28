@@ -40,6 +40,7 @@ The first real request wakes a sleeping workload:
 - **TCP services:** the connection is held while the workload starts and then passes through, so most clients only see a slower first connection.
 - **Minecraft:** the server list shows the server as sleeping. Joining wakes it, and the player is asked to rejoin in about a minute.
 - **UDP games:** a player's first packets wake the server; game clients retry until it answers.
+- **Unturned:** players who join with a Server Code come through Steam's relay, which Fabort cannot see. They neither wake the server nor keep it awake, so turn idle sleep off for a server used that way, if your plan allows it.
 
 A woken workload stays up for at least two minutes. Stopping a workload yourself always wins: traffic never starts a stopped workload.
 

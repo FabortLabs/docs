@@ -57,7 +57,7 @@ server it offers. The choice is made when the app is created and stays with it.
   is the platform's (100 to 32,000 millicores in steps of 50, 128 to 131,072
   MiB in steps of 64), narrowed by the software's limits and what your plan has
   left. Under each control the wizard says which of those sets the limit.
-- **Storage**: volumes in MiB, from 64 MiB to 1 TiB each, at most 8, and
+- **Volumes**: sizes in MiB, from 64 MiB to 1 TiB each, at most 8, and
   within your plan's disk. Catalog software brings its own volumes; their
   names and mount paths are fixed. A container can add volumes. A database has
   exactly one data volume.
@@ -85,7 +85,7 @@ the catalog, the source check, providers, regions, your plan and the name
 check. If any of them failed to load, the wizard says so instead of guessing.
 
 Scheduled backups are chosen with the volumes and can be changed on the app's
-[**Storage**](/docs/products/apps/storage) page. The idle time before sleep is changed later on
+[**Volumes**](/docs/products/apps/volumes) page. The idle time before sleep is changed later on
 the app's **Settings** page.
 
 When Fabort refuses a create, the wizard opens the step that fixes it, with the

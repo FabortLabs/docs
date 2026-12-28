@@ -5,8 +5,8 @@ icon: LayoutGrid
 ---
 
 Everything a project runs is an **app**: a container, a game server, or a
-database. Open **Apps** in a project to see them all, or use the project's
-Overview, which shows the same apps and their topology.
+database. Open **Apps** in a project to see them all, as a list or on a
+[map](#the-map).
 
 Each app runs on an **engine**. You never choose the engine directly: it
 follows from what you run. A container image or your code runs on the container
@@ -14,7 +14,7 @@ engine, a catalog game on the game engine, and a catalog database engine (such
 as PostgreSQL) on the database engine. The engine decides what the app can do
 and which pages it has.
 
-| Engine                                           | Runs                                                 | Instances                    | Storage                    | Idle sleep |
+| Engine                                           | Runs                                                 | Instances                    | Volumes                    | Idle sleep |
 | ------------------------------------------------ | ---------------------------------------------------- | ---------------------------- | -------------------------- | ---------- |
 | [Containers](/docs/products/apps/containers)     | Your code, built by Fabort, or a container image     | 1 to 100, with an autoscaler | Any volumes you add        | Yes        |
 | [Game servers](/docs/products/apps/game-servers) | A catalog game at a chosen version                   | 1                            | The game version's volumes | Yes        |
@@ -22,6 +22,23 @@ and which pages it has.
 
 VPS, sandboxes, edge functions and workstations are listed as coming later and
 cannot be created yet.
+
+## The map
+
+**Apps → Map** draws the project: which apps are reachable from the internet,
+which apps connect to each other, and how each one is doing. A card shows the
+app's status, its CPU, memory and volume use, its traffic, and what needs
+attention, such as a failing app or a nearly full volume.
+
+- **Select a card** for its details: use, addresses, what it connects to, what
+  it is reached by, and which apps would be affected if it stopped.
+- **Search** or show only the apps that need attention.
+- **Drag cards** to arrange them. Your browser remembers the arrangement, and
+  **Reset layout** undoes it.
+
+Links come from your settings: an app that uses another app's address or
+password, firewall rules, and traffic the firewall blocked. Apps that talk to
+each other in a way Fabort cannot see in the settings have no link.
 
 ## Create an app
 
@@ -38,10 +55,10 @@ for example by typing its address, shows "Not found".
 | -------- | ---------- | ------------ | --------- | -------------------------------------------------------- |
 | Overview | ✓          | ✓            | ✓         | Status, address, configuration, and runtime actions      |
 | Console  | ✓          | ✓            | ✓         | What the app prints, live and stored, and where you type |
-| Shell    | ✓          | ✓            | ✓         | A terminal in the app, or on its storage while stopped   |
+| Shell    | ✓          | ✓            | ✓         | A terminal in the app, or on its volumes while stopped   |
 | Files    | ✓          | ✓            | ✓         | Browse, edit, move, compress, upload and download files  |
 | Metrics  | ✓          | ✓            | ✓         | CPU, memory, network, disk and availability              |
-| Storage  | ✓          | ✓            | ✓         | Volumes, snapshots, backups and restores                 |
+| Volumes  | ✓          | ✓            | ✓         | Volume sizes, snapshots, backups and restores            |
 | Network  | ✓          | ✓            | ✓         | Endpoints and their addresses                            |
 | Scaling  | ✓          |              |           | The autoscaler's settings and decisions                  |
 | Runs     | ✓          |              |           | One-off commands in a new instance                       |
@@ -61,13 +78,13 @@ the app runs and its image has the `zip` program.
 ## Files and the shell while an app is stopped
 
 Files works whether the app runs or not. While it is stopped or asleep, Fabort
-opens its storage for you, which can take up to a minute the first time, and
+opens its volumes for you, which can take up to a minute the first time, and
 closes it again when it is no longer used. Only what is on the app's volumes is
 there; the rest of a container's file system exists only while it runs. A
 stopped app is not started by this.
 
-The shell works the same way. It opens on the app's storage with basic tools,
-not the app's own programs, and only changes in the storage folders are kept. An
+The shell works the same way. It opens on the app's volumes with basic tools,
+not the app's own programs, and only changes in the volume folders are kept. An
 app without a volume has nothing to open while it is stopped.
 
 ## Availability
@@ -94,9 +111,9 @@ Database configuration is read-only on this route.
 ## Permissions
 
 Every page and action checks its own permission on the server; a hidden
-button is never the only protection. The same `app:*` permissions apply to
-every engine: reading, operating, files and the console, the shell, scaling,
-deploying, exporting and deleting are each granted separately. See
+button is never the only protection. The same permissions apply to every
+engine: reading, logs, the console, the shell, files, network, firewall,
+volumes, scaling, deploying, backups and deleting are each granted separately. See
 [Teams and access](/docs/platform/teams-and-access) for the full list.
 
 ## Renaming and deleting

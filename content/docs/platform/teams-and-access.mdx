@@ -28,7 +28,7 @@ The team list shows the team's name and slug, member count, role, and plan.
 
 The Users page displays each person's name, email, user ID, and current team memberships. The current interface adds existing Fabort accounts; it does not expose an email-invitation flow.
 
-Managing organization users currently uses the organization team-update permission.
+Seeing the page needs the **See who is in the organization** permission; adding and removing people needs **Add people to teams and remove them**. You can add people only to teams that can do no more than you can, so nobody can give themselves more access by joining a stronger team.
 
 ## Team permissions
 
@@ -38,19 +38,35 @@ The permission editor groups available permissions by resource area. Permission 
 resource:action:scope:access
 ```
 
-For example, permissions distinguish reading a resource from creating, updating, deleting, operating, executing, scaling, deploying, rolling back, exporting, or rotating it where those actions are supported.
+For example, permissions distinguish reading a resource from creating, updating, deleting, operating, scaling, deploying, exporting, or rotating it where those actions are supported.
 
-Organization-scoped permissions cover organization settings, audit events, billing, limits, and team management. Project-scoped permissions cover projects and resources such as apps and secrets.
+Organization-scoped permissions cover organization settings, audit events, billing, limits, API keys, people, and teams. Project-scoped permissions cover projects and resources such as apps and secrets.
 
-Every app, whatever its engine, uses the same `app:*` permission for the same work:
+Every app, whatever its engine, uses the same permission for the same work:
 
-- **List** shows the project's apps; **Read** opens an app, its logs, metrics and events.
-- **Create** creates apps; **Update** changes an app's settings, network endpoints and firewall; **Delete** removes it.
-- **Operate** starts, stops, restarts and kills it.
-- **Execute** opens its files and console; **Shell** opens a terminal in it, separately, because a shell can read the app's environment and secrets.
-- **Scale** changes its instances and autoscaler.
-- **Deploy** and **Rollback** change its running version, and Deploy reinstalls a game server.
-- **Archive**, **Restore** and **Export** manage its snapshots, backups and backup schedule, restore them and download them; Export also covers credentials.
+| Permission            | Allows                                                             |
+| --------------------- | ------------------------------------------------------------------ |
+| `app:list`            | See the list of apps                                               |
+| `app:read`            | See an app's details, metrics, events and settings                 |
+| `app:create`          | Create apps                                                        |
+| `app:update`          | Change an app's settings and startup, and upload new source        |
+| `app:delete`          | Delete apps                                                        |
+| `app:operate`         | Start, stop, restart, kill and wake apps, and run one-off commands |
+| `app:scale`           | Change how many instances run, and the autoscaler                  |
+| `app:deploy`          | Move an app to another version, and reinstall a game server        |
+| `app:shell`           | Open a shell, which can read the app's environment and secrets     |
+| `app.console:execute` | Type in the console                                                |
+| `app.logs:read`       | See logs, console output and the output of one-off runs            |
+| `app.network:update`  | Change addresses and domains                                       |
+| `app.firewall:update` | Change the firewall                                                |
+| `app.files:read`      | Open and download files                                            |
+| `app.files:update`    | Change, upload and delete files                                    |
+| `app.volumes:update`  | Change the size of volumes                                         |
+| `app:archive`         | Create, schedule and delete backups and snapshots                  |
+| `app:restore`         | Restore backups and snapshots                                      |
+| `app:export`          | Download backups and data, and see database passwords              |
+
+None of them includes another. Someone who only watches a game server, for example, needs `app:list`, `app:read` and `app.logs:read`; add `app.console:execute` to let them send commands.
 
 ## Limit a permission to projects
 
