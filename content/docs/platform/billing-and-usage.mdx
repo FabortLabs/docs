@@ -13,23 +13,21 @@ The Billing page records the buyer type, country, postal address, billing email,
 and optional tax identifiers and location evidence. Sensitive address and tax
 fields are encrypted and are write-only after submission.
 
-Fabort resolves an immutable published price for the billing country, configured
-region group, or global fallback. Currency amounts are stored and transported as
-integer minor-unit strings. A published price is never changed by live foreign
-exchange rates, and an active subscription keeps its price version, country,
-currency, and provider until an explicit change.
+A plan has one price per country and currency, plus an optional price for
+everywhere else. An active subscription keeps the price, currency and provider
+it was bought with until you change plan.
 
 ## Quotes and checkout
 
 Each eligible payment provider returns a separately frozen, short-lived option.
 An option shows the provider, legal seller, payment methods, currency, subtotal,
-tax behavior, tax, and total. Provider eligibility is determined by published
-country policy, provider capabilities, tax coverage, and merchant approval; the
-browser cannot select an arbitrary provider.
+tax, and total. A provider is offered only when it accepts the billing country
+and currency and Fabort has a tax rate for that country; the browser cannot
+select an arbitrary provider.
 
 Payments go through Razorpay, a payment gateway. Fabort calculates tax and
-issues the invoice and any credit notes under the applicable published seller
-registration.
+issues the invoice and any credit notes under its tax registration in the
+billing country.
 
 Checkout may redirect to a hosted page, initialize a provider SDK using public
 data, remain pending, or already be complete. Card and bank credentials never
@@ -93,12 +91,11 @@ assignments and limits. ClickHouse holds telemetry and metering rollups.
 
 ## Finance controls
 
-Operator Finance manages products, effective-dated regional price books, tax
-registrations and policy tests, provider availability and credentials,
-reconciliation, disputes, journals, and failed operations. Sensitive
-actions require their own permission. Credential rotation and controlled repair
-commands require recent step-up authentication and append-only audit evidence.
+Operator Finance has a page each for subscribers, payments, invoices, disputes,
+costs, products and their prices, tax rates, payment providers, checks against
+the provider, and failures. Reading finance, changing it, refunding and changing
+provider keys are separate permissions, and every change is kept in the audit
+log. Changing a price or tax rate affects new purchases only.
 
-Gateway sales fail closed until Finance and legal have published complete country
-configuration. India remains disabled until seller GST details and reviewed tax
-test vectors are published.
+Nothing can be bought until a product has a price, its country has a tax rate,
+and a payment provider is on.
