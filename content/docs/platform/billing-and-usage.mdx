@@ -22,12 +22,13 @@ it was bought with until you change plan.
 Each eligible payment provider returns a separately frozen, short-lived option.
 An option shows the provider, legal seller, payment methods, currency, subtotal,
 tax, and total. A provider is offered only when it accepts the billing country
-and currency and Fabort has a tax rate for that country; the browser cannot
-select an arbitrary provider.
+and currency and Fabort sells in that country; the browser cannot select an
+arbitrary provider.
 
-Payments go through Razorpay, a payment gateway. Fabort calculates tax and
-issues the invoice and any credit notes under its tax registration in the
-billing country.
+Payments go through Razorpay, a payment gateway, and Fabort issues the invoice
+and any credit notes. Where Fabort is registered for tax it charges the
+country's rate and issues tax invoices with its tax number. Where it is not, no
+tax is charged and the document is a plain invoice.
 
 Checkout may redirect to a hosted page, initialize a provider SDK using public
 data, remain pending, or already be complete. Card and bank credentials never
@@ -96,5 +97,6 @@ the provider, and failures. Reading finance, changing it, refunding and changing
 provider keys are separate permissions, and every change is kept in the audit
 log. Changing a price or tax rate affects new purchases only.
 
-Nothing can be bought until a product has a price, its country has a tax rate,
-and a payment provider is on.
+Nothing can be bought until a product has a price, its country is listed under
+tax rates, and a payment provider is on. A country where you are not registered
+for tax is listed with no tax.
