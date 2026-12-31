@@ -14,10 +14,10 @@ versioned service on the container engine. Create it with
 The wizard's Software step offers these sources for a container:
 
 - **Version control, connected provider** connects a personal GitHub, GitLab or Bitbucket Cloud account and selects one of its repositories. Providers the platform has not configured are shown but disabled.
-- **Version control, Git URL** builds any Git repository. Public repositories need no credential; for a private one, choose a stored Git HTTPS or SSH credential. Type the branch (`main` by default) and the folder to build from.
+- **Version control, Git URL** builds any Git repository. Public repositories need no login; for a private one, turn on **Private repository** and paste an access token (or an SSH key for an SSH URL), or select **Choose from Secrets** to use one the project already has. Type the branch (`main` by default) and the folder to build from.
 - **Version control, upload** builds an uploaded `.zip`, `.tar.gz`, `.tgz` or `.tar` archive, up to the size the platform allows (256 MiB). An archive holding a single folder builds from inside it. To deploy new code later, use **Upload new code** on the app's Overview; it builds the next revision.
 - **Template** starts from a ready-made app.
-- **Container image** deploys a public OCI image, or a private one with a stored registry credential.
+- **Container image** deploys a public OCI image, or a private one: turn on **Private registry** and add a login, or choose one from Secrets.
 
 For code, choose the runtime and version that builds and runs it. Under **Build settings** you can set the Dockerfile path, build command, run command and a command to run before each start; the placeholders show what Fabort detected.
 
@@ -27,7 +27,7 @@ Source deployments run as isolated BuildKit jobs. Fabort records the resolved bu
 
 Repository verification rejects embedded credentials, inaccessible branches, unverified SSH hosts, and repository hosts that resolve to local, private, link-local, or metadata networks. Changing the repository or credential invalidates the previous verification. Creation verifies the selected branch again before a build starts.
 
-Git HTTPS credentials contain a username and token. Git SSH credentials contain a private key and a verified `known_hosts` entry. Fabort never obtains and trusts a self-hosted SSH key automatically; verify its fingerprint through a trusted channel first.
+A login added while creating an app is saved in the project's secrets, so the next app can use it. You can also add one under **Secrets → New store**. A Git token needs a username only on hosts that ask for one. A Git SSH key needs a verified `known_hosts` entry; Fabort fills in the published ones of GitHub, GitLab and Bitbucket. Fabort never obtains and trusts a self-hosted SSH key automatically; verify its fingerprint through a trusted channel first.
 
 ## Platform configuration
 
