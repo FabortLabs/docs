@@ -12,19 +12,20 @@ The wizard has five steps.
 
 Choose what to run:
 
-| Source          | What it runs                                                                                                                                                                                                 |
-| --------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
-| Software        | A catalog game server or database at a chosen version. Choosing a language moves to Version control with it as the runtime.                                                                                  |
-| Version control | Your code from a connected GitHub, GitLab or Bitbucket account, or any Git URL (with a token or SSH key if it is private), or an uploaded archive. Fabort builds it with the runtime and version you choose. |
-| Template        | A ready-made app. Its inputs are asked for here; secret inputs come from your project's secrets.                                                                                                             |
-| Container image | A public image, or a private one pulled with a username and a password from your project's secrets. **Check** confirms the image exists and shows its architectures and exposed ports.                       |
+| Source          | What it runs                                                                                                                                                                                                           |
+| --------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Software        | A catalog game server or database at a chosen version. Choosing a language moves to Version control with it as the runtime.                                                                                            |
+| Version control | Your code from a connected GitHub, GitLab or Bitbucket account, or any Git URL (with a token or SSH key if it is private), or an uploaded folder or archive. Fabort builds it with the runtime and version you choose. |
+| Template        | A ready-made app. Its inputs are asked for here; secret inputs come from your project's secrets.                                                                                                                       |
+| Container image | A public image, or a private one pulled with a username and a password from your project's secrets. **Check** confirms the image exists and shows its architectures and exposed ports.                                 |
 
 VPS, sandboxes, edge functions and workstations are listed as coming later and
 cannot be chosen yet.
 
 Fabort checks the source before you can continue: that the repository, image
 or upload can be read, which architectures it runs on, and which ports it
-exposes. Those ports become the app's starting endpoints.
+exposes. Those ports become the app's starting endpoints. Code without a
+Dockerfile needs a start command; Fabort suggests one when it finds it.
 
 ## 2. Provider
 

@@ -42,6 +42,8 @@ The first real request wakes a sleeping workload:
 - **UDP games:** a player's first packets wake the server; game clients retry until it answers.
 - **Unturned:** players who join with a Server Code come through Steam's relay, which Fabort cannot see. They neither wake the server nor keep it awake, so turn idle sleep off for a server used that way, if your plan allows it.
 
+An app with no public address, such as a chat bot, gets no traffic: once idle sleep stops it, it stays stopped until you start it. Keep a bot on a plan that does not require idle sleep, with idle sleep turned off.
+
 A woken workload stays up for at least two minutes. Stopping a workload yourself always wins: traffic never starts a stopped workload.
 
 ## Plans

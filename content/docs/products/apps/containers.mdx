@@ -13,17 +13,19 @@ versioned service on the container engine. Create it with
 
 The wizard's Software step offers these sources for a container:
 
-- **Version control, connected provider** connects a personal GitHub, GitLab or Bitbucket Cloud account and selects one of its repositories. Providers the platform has not configured are shown but disabled.
+- **Version control, connected provider** connects a personal GitHub, GitLab or Bitbucket Cloud account and selects one of its repositories. **Disconnect** removes Fabort's access; running apps keep running. Providers the platform has not configured are shown but disabled.
 - **Version control, Git URL** builds any Git repository. Public repositories need no login; for a private one, turn on **Private repository** and choose the secret key that holds its access token (or its SSH private key, for an SSH URL). Type the branch (`main` by default) and the folder to build from.
-- **Version control, upload** builds an uploaded `.zip`, `.tar.gz`, `.tgz` or `.tar` archive, up to the size the platform allows (256 MiB). An archive holding a single folder builds from inside it. To deploy new code later, use **Upload new code** on the app's Overview; it builds the next revision.
+- **Version control, upload** builds a folder from your computer, or a `.zip`, `.tar.gz`, `.tgz` or `.tar` archive, up to the size the platform allows (256 MiB). A folder is packed in your browser without `node_modules`, `.git` or Python environments. An archive holding a single folder builds from inside it. To deploy new code later, use **Upload new code** on the app's Overview; it builds the next revision.
 - **Template** starts from a ready-made app.
 - **Container image** deploys a public OCI image, or a private one: turn on **Private registry**, enter the username and choose the secret key that holds the password.
 
-For code, choose the runtime and version that builds and runs it. Under **Build settings** you can set the Dockerfile path, build command, run command and a command to run before each start; the placeholders show what Fabort detected.
+For code, choose the runtime and version that builds and runs it. If the code has a Dockerfile, that builds and starts it. If not, Fabort installs the packages listed in files such as `requirements.txt` or `package.json`, and the app needs a **Start command**, such as `python bot.py`. Fabort suggests one when it can tell from the files. Under **Build settings** you can set the Dockerfile path, the build command and a command to run before each start.
+
+Under **Environment variables** in the Configure step, add what your code or image reads from its environment. Choose **Secret** for tokens and passwords, so the value stays in the project's secrets. You can change them later in the app's Settings.
 
 Fabort checks the source before Create: that the repository and branch, upload or image can be read, which architectures it runs on, and which ports it exposes. Changing the source or its login checks it again.
 
-Source deployments run as isolated BuildKit jobs. Fabort records the resolved build operation, pushes an immutable image, and creates the workload only after the build succeeds. Failed builds do not change active traffic and can be retried manually.
+Source deployments run as isolated BuildKit jobs. Fabort records the resolved build operation, pushes an immutable image, and creates the workload only after the build succeeds. Failed builds do not change active traffic; the app's Overview shows the end of the build's output. **Build again** builds the newest commit, or the code uploaded last, and lets you correct the start command.
 
 Repository verification rejects embedded credentials, inaccessible branches, unverified SSH hosts, and repository hosts that resolve to local, private, link-local, or metadata networks. Changing the repository or login invalidates the previous verification. Creation verifies the selected branch again before a build starts.
 
@@ -33,7 +35,7 @@ The secret field lists the project's stores, once for each environment, and open
 
 Source builds require `CONTAINER_BUILD_REGISTRY_PUSH_PREFIX`, `CONTAINER_BUILD_REGISTRY_PULL_PREFIX`, `CONTAINER_BUILD_IMAGE_PULL_SECRET`, and a build-worker image selected with `CONTAINER_BUILD_JOB_IMAGE`. The supplied `fabort-build-worker:prod` image is used by default.
 
-Git provider connections use a shared callback in `GIT_OAUTH_CALLBACK_URL` and the provider credentials `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET`, `GITLAB_CLIENT_ID`/`GITLAB_CLIENT_SECRET`, and `BITBUCKET_CLIENT_ID`/`BITBUCKET_CLIENT_SECRET`. A provider is disabled unless its client ID, client secret, and the callback URL are all present.
+Git provider connections use one callback address for every provider, `GIT_OAUTH_CALLBACK_URL`: Studio's `/account/git` page, such as `https://studio.example.com/account/git`. Register it with each provider's OAuth app. They also need the provider credentials `GITHUB_CLIENT_ID`/`GITHUB_CLIENT_SECRET`, `GITLAB_CLIENT_ID`/`GITLAB_CLIENT_SECRET`, and `BITBUCKET_CLIENT_ID`/`BITBUCKET_CLIENT_SECRET`. A provider is disabled unless its client ID, client secret, and the callback URL are all present.
 
 Uploaded sources also need `RUSTFS_PUBLIC_ENDPOINT`, the RustFS address build pods download archives from through a one-hour signed URL. Archives are staged under `container-sources/` (an unused upload expires after 7 days), moved under `container-bundles/` when the service is created, and deleted with the service. The current and previous archive are kept so a rebuild works.
 
